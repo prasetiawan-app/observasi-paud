@@ -587,7 +587,7 @@ function telaah(R){
     if(n){const tp=q.filter(r=>r.t===p.max);o.puncak={t:p.max,n:tp.length,last:tp[tp.length-1]}}
     // langkah berikutnya: daftar kegiatan sekolah, tahap yang dituju, belum tercatat pada rentang ini
     let L=!n?Math.max(1,age-1):p.st==='bad'?p.max+1:o.cat==='tumbuh'?Math.max(1,age-1):Math.max(age,p.max);L=Math.min(7,L);o.L=L;
-    const seen=new Set(q.map(r=>r.t+'|'+r.a)),pick=[];for(let t=L;t<=Math.min(7,L+1)&&pick.length<3;t++){const l=(ACT[p.k+'|'+t]||[]).filter(a=>!seen.has(t+'|'+a.no));const off=(R.ch.id||1)%Math.max(1,l.length);for(let i=0;i<l.length&&pick.length<3;i++)pick.push({...l[(off+i*7)%l.length],t})}
+    const seen=new Set(q.map(r=>r.t+'|'+r.a)),pick=[];for(let t=L;t<=Math.min(7,L+1)&&pick.length<3;t++){const l=(ACT[p.k+'|'+t]||[]).filter(a=>!seen.has(t+'|'+a.no));const off=(R.ch.id||1)%Math.max(1,l.length);for(let i=0;i<l.length&&pick.length<3;i++)pick.push({...l[(off+i*(l.length%7?7:5))%l.length],t})}
     o.next=[...new Map(pick.map(a=>[a.t+'|'+a.no,a])).values()];return o});
   X.top=count(rows,r=>r.k+'|'+r.t+'|'+r.a).map(([key,c])=>{const[k,t,a]=key.split('|').map(Number),q=rows.filter(r=>r.k===k&&r.t===t&&r.a===a);return{k,t,c,keg:actOf({k,t,a}).keg,hari:uniq(q.map(r=>r.d)).length,bln:uniq(q.map(r=>r.d.slice(0,7))).length}});
   const urut={bad:0,none:1,tumbuh:2,few:3,ok:4,kuat:5};

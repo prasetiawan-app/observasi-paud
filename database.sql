@@ -361,7 +361,8 @@ do $$ declare f record; begin
   for f in select p.oid::regprocedure sig, n.nspname from pg_proc p join pg_namespace n on n.oid=p.pronamespace
            where n.nspname='app' or (n.nspname='public' and p.proname like 'api\_%') loop
     execute format('revoke all on function %s from public', f.sig);
-    if f.nspname='public' then execute format('grant execute on function %s to anon, authenticated', f.sig); end if;
+    execute format('revoke all on function %s from authenticated', f.sig);  -- aplikasi tidak memakai akun Supabase Auth
+    if f.nspname='public' then execute format('grant execute on function %s to anon', f.sig); end if;
   end loop; end $$;
 notify pgrst, 'reload schema';
 

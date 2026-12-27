@@ -222,7 +222,7 @@ body[data-role=admin] [data-rec],body[data-role=parent] [data-rec]{display:none!
     <div><label class="lbl" for="s-kode">Kode pemasangan</label><input class="fld" id="s-kode" autocomplete="off"></div>
     <div><label class="lbl" for="s-nama">Nama admin</label><input class="fld" id="s-nama" autocomplete="username"></div>
     <div><label class="lbl" for="s-pw">Password (minimal 8 karakter)</label><input class="fld" id="s-pw" type="password" autocomplete="new-password" maxlength="72"></div>
-    <button class="btn" id="s-go" type="button">Buat admin</button></div>
+    <button class="btn" id="s-go" type="button">Buat admin</button><button class="btn ghost" id="s-skip" type="button">Masuk sebagai orang tua atau guru</button></div>
     <p class="err" id="l-err" role="alert"></p>
   </section>
 
@@ -663,6 +663,7 @@ function initAuth(){
   $('#s-go').addEventListener('click',e=>run(e.currentTarget,'l-err',async()=>{
     const j=await api('api_pasang',{kode:$('#s-kode').value,nama:$('#s-nama').value,password:$('#s-pw').value});
     $('#lg-setup').classList.add('hide');$('#lg-main').classList.remove('hide');await start(j)}));
+  $('#s-skip').addEventListener('click',()=>{$('#lg-setup').classList.add('hide');$('#lg-main').classList.remove('hide');$('#l-err').textContent=''});
   $('#lg-main').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')$('#l-go').click()});
   $('#logout').addEventListener('click',()=>{const t=TOKEN;showLogin();api('api_keluar',{token:t}).catch(()=>{})});
   $('#chpw').addEventListener('click',()=>{['p-old','p-new','p-new2'].forEach(i=>$('#'+i).value='');$('#p-err').textContent='';$('#dlg').showModal()});

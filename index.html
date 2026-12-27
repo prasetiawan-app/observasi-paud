@@ -176,6 +176,7 @@ h1,h2,h3{letter-spacing:0}
 @media print{@page{size:A4;margin:11mm}.top,.ctl,.btn,.toast,.noprint,dialog,#v-input,#v-db,#v-murid,#v-guru,#v-set,#v-login,#v-report>.card{display:none!important}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}body{background:#fff!important}.app{padding:0;max-width:none}.card{box-shadow:none!important;border:1px solid #ddd}.card,.dc,.rec,.tile{break-inside:avoid}.kop{grid-template-columns:auto 1fr!important}.rep-grid{grid-template-columns:1fr!important}.ringwrap svg{max-width:122mm;margin:auto}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))!important}.trio{grid-template-columns:repeat(3,minmax(0,1fr))!important}.sig{grid-template-columns:repeat(3,minmax(0,1fr))!important}h2.sec,.cerita h4{break-after:avoid}.sx,.pr .card,.wk tr{break-inside:avoid;box-shadow:none!important}.sxs,.pr{grid-template-columns:1fr!important;gap:8px!important}.sx{border:1px solid #ddd;border-left:7px solid;padding:10px 16px}.cerita,.card:has(.wk){break-inside:auto!important}.cerita p,.sx p,.lead,.card>p{font-size:11pt;line-height:1.5}.nx,.pr li,.pr p,.wk{font-size:10.5pt}.cerita{padding:14px 18px}.cerita h4{margin-top:12px}}
 /* narasi */
+.tops{display:grid;gap:8px;margin-top:12px}.tops>div{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 52px;gap:14px;align-items:center;font-size:14px;line-height:1.4;break-inside:avoid}.tops small{display:block;color:var(--muted);font-size:12px}.tops i{height:12px;border-radius:99px;background:var(--bg);overflow:hidden}.tops i b{display:block;height:100%;border-radius:99px}.tops em{font-style:normal;font-weight:800;text-align:right}
 .cerita{padding:26px 30px;margin-top:10px}.cerita h4{font-family:var(--fd);font-size:18px;font-weight:700;margin:20px 0 4px;color:var(--accent)}.cerita h4:first-child{margin-top:0}
 .cerita p,.sx p,.pr p,.lead,.card>p{font-size:15.5px;line-height:1.7;margin:0 0 8px;text-align:justify}.cerita p{max-width:none}
 .src{font-size:12.5px!important;line-height:1.5!important;color:var(--muted);text-align:left!important}
@@ -552,18 +553,21 @@ const rng=(a,b)=>a===b?`pada ${tg(a)}`:a.slice(0,4)===b.slice(0,4)?`${+a.slice(8
 const dan=l=>l.length<2?l.join(''):l.length===2?l.join(' dan '):l.slice(0,-1).join(', ')+', dan '+l[l.length-1];
 const kc=s=>{s=String(s);return s.charAt(0).toLowerCase()+s.slice(1)};
 const pc=(x,n)=>n?Math.round(x/n*100):0;
+// daftar kegiatan sekolah umumnya diawali kata kerja, sehingga dapat menyatu dalam kalimat tentang anak
+const aksi=k=>/^(Kosakata|Babbling)/.test(k)?`melakukan kegiatan “${esc(kc(k))}”`:esc(kc(k));
+const dans=l=>l.some(x=>x.includes(','))&&l.length>1?l.slice(0,-1).join('; ')+(l.length>2?'; serta ':' serta ')+l[l.length-1]:l.some(x=>x.includes(' dan '))&&l.length>1?l.slice(0,-1).join(', ')+(l.length>2?', serta ':' serta ')+l[l.length-1]:dan(l);
 const uniq=a=>[...new Set(a)];
 const count=(rows,f)=>Object.entries(rows.reduce((o,r)=>{const k=f(r);o[k]=(o[k]||0)+1;return o},{})).sort((x,y)=>y[1]-x[1]);
 // teks tetap: arti tiap kecerdasan, sentra yang disarankan, saran umum di rumah, bahan percakapan
 const INFO=[
- {d:'Kemampuan menyimak, bertutur, dan kelak membaca serta menulis.',s:['Sentra Persiapan','Sentra Peran Besar'],h:['Bacakan satu buku cerita sebelum tidur, lalu mintalah anak menceritakannya kembali dengan kata-katanya sendiri.','Ajak anak bercakap tentang kejadian hari itu, dan dengarkan sampai ia selesai bertutur.'],q:'Cerita atau buku apa yang paling sering ia minta di rumah?'},
- {d:'Kemampuan mengenali pola, membandingkan, menghitung, dan memahami sebab-akibat.',s:['Sentra Balok','Sentra Persiapan'],h:['Libatkan anak menghitung benda sehari-hari, misalnya sendok saat menata meja makan.','Ajak anak mengelompokkan pakaian atau mainan menurut warna dan ukuran.'],q:'Permainan hitung atau susun apa yang ia sukai di rumah?'},
- {d:'Kemampuan memahami bentuk, ruang, dan arah, serta menuangkannya dalam gambar atau bangunan.',s:['Sentra Balok','Sentra Seni'],h:['Sediakan kertas dan alat gambar, lalu mintalah anak bercerita tentang gambarnya.','Susunlah kepingan gambar atau balok bersama-sama.'],q:'Apa yang biasanya ia gambar atau bangun di rumah?'},
- {d:'Kepekaan terhadap hewan, tumbuhan, cuaca, dan lingkungan sekitar.',s:['Sentra Bahan Alam'],h:['Beri anak satu tanaman untuk disiram dan diamati setiap hari.','Saat berjalan di luar rumah, berhentilah sejenak untuk mengamati serangga, daun, atau awan.'],q:'Hewan atau tanaman apa yang menarik perhatiannya di sekitar rumah?'},
- {d:'Kemampuan bergaul, bekerja sama, dan memahami perasaan orang lain.',s:['Sentra Peran Besar','Sentra Balok'],h:['Biasakan bermain bergiliran dalam keluarga, misalnya dengan permainan papan sederhana.','Tanyakan perasaan tokoh cerita atau anggota keluarga, lalu bicarakan alasannya.'],q:'Dengan siapa ia biasa bermain, dan bagaimana ia menyelesaikan perselisihan?'},
- {d:'Kemampuan mengenali perasaan diri, mengatur diri, dan bersikap mandiri.',s:['Sentra IMTAQ','Sentra Persiapan'],h:['Bantu anak menamai perasaannya, misalnya senang, kecewa, atau marah.','Berikan pilihan sederhana, lalu hormati keputusan yang diambilnya.'],q:'Apa yang ia lakukan ketika kecewa, dan apa yang membuatnya tenang kembali?'},
- {d:'Kemampuan mengendalikan gerak tubuh, baik gerakan besar maupun gerakan jari yang halus.',s:['Sentra Bahan Alam','Sentra Seni'],h:['Sediakan waktu bergerak di luar rumah setiap hari dengan pendampingan orang dewasa.','Libatkan anak dalam pekerjaan tangan, misalnya meremas adonan atau mengancingkan baju sendiri.'],q:'Kegiatan gerak apa yang ia nikmati, dan apa yang masih ia hindari?'},
- {d:'Kepekaan terhadap nada, irama, dan bunyi.',s:['Sentra Seni'],h:['Nyanyikan lagu bersama sambil menepuk irama dengan tangan.','Buat alat musik sederhana dari benda di rumah, lalu mainkan bergantian.'],q:'Lagu apa yang sering ia senandungkan di rumah?'}];
+ {f:'berbahasa',d:'Kemampuan menyimak, bertutur, dan kelak membaca serta menulis.',s:['Sentra Persiapan','Sentra Peran Besar'],h:['Bacakan satu buku cerita sebelum tidur, lalu mintalah anak menceritakannya kembali dengan kata-katanya sendiri.','Ajak anak bercakap tentang kejadian hari itu, dan dengarkan sampai ia selesai bertutur.'],q:'Cerita atau buku apa yang paling sering ia minta di rumah?'},
+ {f:'bernalar',d:'Kemampuan mengenali pola, membandingkan, menghitung, dan memahami sebab-akibat.',s:['Sentra Balok','Sentra Persiapan'],h:['Libatkan anak menghitung benda sehari-hari, misalnya sendok saat menata meja makan.','Ajak anak mengelompokkan pakaian atau mainan menurut warna dan ukuran.'],q:'Permainan hitung atau susun apa yang ia sukai di rumah?'},
+ {f:'memahami bentuk dan ruang',d:'Kemampuan memahami bentuk, ruang, dan arah, serta menuangkannya dalam gambar atau bangunan.',s:['Sentra Balok','Sentra Seni'],h:['Sediakan kertas dan alat gambar, lalu mintalah anak bercerita tentang gambarnya.','Susunlah kepingan gambar atau balok bersama-sama.'],q:'Apa yang biasanya ia gambar atau bangun di rumah?'},
+ {f:'mengenal alam',d:'Kepekaan terhadap hewan, tumbuhan, cuaca, dan lingkungan sekitar.',s:['Sentra Bahan Alam'],h:['Beri anak satu tanaman untuk disiram dan diamati setiap hari.','Saat berjalan di luar rumah, berhentilah sejenak untuk mengamati serangga, daun, atau awan.'],q:'Hewan atau tanaman apa yang menarik perhatiannya di sekitar rumah?'},
+ {f:'bergaul',d:'Kemampuan bergaul, bekerja sama, dan memahami perasaan orang lain.',s:['Sentra Peran Besar','Sentra Balok'],h:['Biasakan bermain bergiliran dalam keluarga, misalnya dengan permainan papan sederhana.','Tanyakan perasaan tokoh cerita atau anggota keluarga, lalu bicarakan alasannya.'],q:'Dengan siapa ia biasa bermain, dan bagaimana ia menyelesaikan perselisihan?'},
+ {f:'mengelola diri',d:'Kemampuan mengenali perasaan diri, mengatur diri, dan bersikap mandiri.',s:['Sentra IMTAQ','Sentra Persiapan'],h:['Bantu anak menamai perasaannya, misalnya senang, kecewa, atau marah.','Berikan pilihan sederhana, lalu hormati keputusan yang diambilnya.'],q:'Apa yang ia lakukan ketika kecewa, dan apa yang membuatnya tenang kembali?'},
+ {f:'mengendalikan gerak',d:'Kemampuan mengendalikan gerak tubuh, baik gerakan besar maupun gerakan jari yang halus.',s:['Sentra Bahan Alam','Sentra Seni'],h:['Sediakan waktu bergerak di luar rumah setiap hari dengan pendampingan orang dewasa.','Libatkan anak dalam pekerjaan tangan, misalnya meremas adonan atau mengancingkan baju sendiri.'],q:'Kegiatan gerak apa yang ia nikmati, dan apa yang masih ia hindari?'},
+ {f:'bermusik',d:'Kepekaan terhadap nada, irama, dan bunyi.',s:['Sentra Seni'],h:['Nyanyikan lagu bersama sambil menepuk irama dengan tangan.','Buat alat musik sederhana dari benda di rumah, lalu mainkan bergantian.'],q:'Lagu apa yang sering ia senandungkan di rumah?'}];
 const CAT={kuat:['Di atas tahap usia','ok'],ok:['Sesuai tahap usia','ok'],tumbuh:['Sedang bertumbuh','mid'],bad:['Perlu pendampingan','bad'],few:['Catatan masih sedikit','none'],none:['Belum ada catatan','none']};
 
 function telaah(R){
@@ -584,6 +588,7 @@ function telaah(R){
     let L=!n?Math.max(1,age-1):p.st==='bad'?p.max+1:o.cat==='tumbuh'?Math.max(1,age-1):Math.max(age,p.max);L=Math.min(7,L);o.L=L;
     const seen=new Set(q.map(r=>r.t+'|'+r.a)),pick=[];for(let t=L;t<=Math.min(7,L+1)&&pick.length<3;t++){const l=(ACT[p.k+'|'+t]||[]).filter(a=>!seen.has(t+'|'+a.no));const off=(R.ch.id||1)%Math.max(1,l.length);for(let i=0;i<l.length&&pick.length<3;i++)pick.push({...l[(off+i*7)%l.length],t})}
     o.next=[...new Map(pick.map(a=>[a.t+'|'+a.no,a])).values()];return o});
+  X.top=count(rows,r=>r.k+'|'+r.t+'|'+r.a).map(([key,c])=>{const[k,t,a]=key.split('|').map(Number),q=rows.filter(r=>r.k===k&&r.t===t&&r.a===a);return{k,t,c,keg:actOf({k,t,a}).keg,hari:uniq(q.map(r=>r.d)).length,bln:uniq(q.map(r=>r.d.slice(0,7))).length}});
   const urut={bad:0,none:1,tumbuh:2,few:3,ok:4,kuat:5};
   X.prio=[...X.k].sort((a,b)=>urut[a.cat]-urut[b.cat]||a.share-b.share||a.n-b.n).filter(o=>o.next.length).slice(0,3);
   return X}
@@ -591,22 +596,30 @@ function telaah(R){
 function ceritaHTML(R,X){
   const N=esc(R.ch.n),p=[],n=R.rows.length,by=c=>X.k.filter(o=>c.includes(o.cat)),nm=l=>dan(l.map(o=>`<b>${o.nm}</b>`));
   const H=(h,...t)=>p.push(`<h4>${h}</h4>`+t.filter(Boolean).map(x=>`<p>${x}</p>`).join(''));
-  const top=[...X.k].sort((a,b)=>b.n-a.n)[0],s0=X.sentra[0];
+  const T=Math.max(1,R.age-1),kuat=by(['kuat']),okk=by(['ok']),seri=X.top.slice(0,3),ff=l=>dan(l.map(o=>`<b>${INFO[o.k].f}</b>`));
   H('Gambaran umum',
-    `Dalam rentang ${rng(R.a,R.b<TODAY?R.b:TODAY)}, ${X.guru.length===1?`${esc(X.guru[0])} mencatat`:`${dan(X.guru.map(esc))} mencatat`} <b>${n} pengamatan</b> tentang ${N} pada ${R.days} hari yang berbeda. Catatan tersebut menyentuh ${(c=>c===8?'kedelapan kecerdasan':['','satu','dua','tiga','empat','lima','enam','tujuh'][c]+' dari delapan kecerdasan')(X.k.filter(o=>o.n).length)}. Yang paling banyak dicatat ialah ${top.nm}, yaitu ${top.n} kali.`,
-    `Saat ini ${N} berusia ${ageT(R.ch.b,R.b<TODAY?R.b:TODAY)}. Dari seluruh pengamatan, <b>${R.okObs} (${pc(R.okObs,n)}%)</b> berupa kegiatan yang sesuai dengan tahap usianya${n-R.okObs?`, sedangkan ${n-R.okObs} lainnya berupa kegiatan pada tahap usia yang lebih muda`:''}.${n<10?' Jumlah catatan ini masih sedikit, sehingga gambaran di bawah belum dapat dianggap menyeluruh.':''}`);
+    `${N} berusia ${ageT(R.ch.b,R.b<TODAY?R.b:TODAY)}${R.ch.kl?` dan berada di kelompok ${esc(R.ch.kl)}`:''}. Dalam kegiatan sehari-hari di sekolah, ia ${seri[0].c>1?'paling sering terlihat':'antara lain terlihat'} ${dans(seri.map(x=>aksi(x.keg)))}.`,
+    (kuat.length?`Ia paling menonjol dalam ${ff(kuat)}. ${kuat.length>1?`Pada bidang ${kuat[0].nm}, ia`:'Pada bidang ini, ia'} sudah terlihat ${aksi(X.keg(kuat[0].puncak.last))}, yang dalam daftar sekolah termasuk kegiatan tahap usia ${kuat[0].puncak.t} tahun.`:'')+(okk.length?` ${kuat.length?'Perkembangannya':`Perkembangan ${N}`} dalam ${ff(okk)} sesuai dengan usianya.`:''),
+    by(['tumbuh']).map(o=>{const l=o.q.filter(X.okR);return`Ia sedang bertumbuh dalam <b>${INFO[o.k].f}</b>. Ia masih ${o.reds[0]&&o.reds[0].c>1?'kerap ':''}terlihat ${aksi(o.reds[0]?o.reds[0].t:o.sering[0].keg)}${l.length?`, tetapi juga sudah mulai terlihat ${aksi(X.keg(l[l.length-1]))}`:''}.`}).join(' '),
+    by(['bad']).map(o=>`Ia masih memerlukan pendampingan dalam <b>${INFO[o.k].f}</b>. Sejauh ini ia terlihat ${aksi(o.sering[0].keg)}${o.next[0]?`, sedangkan kegiatan seperti “${esc(kc(o.next[0].keg))}” belum tercatat`:''}.`).join(' '),
+    by(['none','few']).length?`Kemampuannya dalam ${ff(by(['none','few']))} belum dapat digambarkan karena catatannya belum ada atau masih sangat sedikit.`:'');
+  p.push(`<p class="src">Dirangkum dari ${n} catatan pada ${R.days} hari, ${rng(X.d0,X.d1)}; ${R.okObs} catatan (${pc(R.okObs,n)}%) sesuai dengan tahap usianya.${n<10?' Jumlahnya masih sedikit, sehingga gambaran ini belum menyeluruh.':''}</p>`);
   const baik=by(['kuat','ok']).sort((a,b)=>(b.cat==='kuat')-(a.cat==='kuat')||b.share-a.share);
-  if(baik.length){const a=baik[0],k=by(['kuat']);
+  if(baik.length){
+    const gs=X.guru.map(g=>{const q=R.rows.filter(r=>r.g===g);return{g,n:q.length,s:pc(q.filter(X.okR).length,q.length)}}),setuju=gs.filter(x=>x.s>=60);
     H('Yang sudah tampak baik',
-      `Pada bidang ${nm(baik)}, kegiatan yang dicatat guru sudah sesuai dengan tahap usia ${N}.${k.length?` Bahkan pada ${nm(k)}, guru beberapa kali mencatat kegiatan dari tahap usia yang lebih tinggi.`:''}`,
-      a.puncak?`Sebagai contoh, pada bidang ${a.nm}, ${esc(a.puncak.last.g)} mencatat kegiatan “${esc(kc(X.keg(a.puncak.last)))}” (tahap usia ${a.puncak.t} tahun) di ${esc(a.puncak.last.s)} pada ${tg(a.puncak.last.d)}.`:'')}
+      X.guru.length>1?`Bagian ini merupakan kesimpulan dari catatan seluruh guru yang mengamati ${N}, yaitu ${dan(X.guru.map(esc))}.`:`Sejauh ini ${N} baru diamati oleh satu guru, yaitu ${esc(X.guru[0])}. Kesimpulan berikut akan lebih kuat apabila guru lain turut mengamati.`,
+      ...baik.map((o,i)=>{const g=uniq(o.q.filter(X.okR).map(r=>r.g)),a=o.sering[0],u=X.keg(o.puncak.last),beda=u!==a.keg;
+        return `<b>${o.nm}.</b> `+[`${N} ${a.c>1?'kerap':'sudah'} terlihat ${aksi(a.keg)}${beda?`, dan pada tahap yang lebih lanjut terlihat ${aksi(u)}`:''}.`,`Dalam bidang ini, ia terlihat ${aksi(a.keg)}${beda?`. Ia juga sudah terlihat ${aksi(u)}`:''}.`,`Kegiatan yang tampak pada ${N} antara lain ${aksi(a.keg)}${beda?`, serta ${aksi(u)}`:''}.`][i%3]
+          +(X.guru.length>1?(g.length>1?` Kemampuan sesuai usia ini dicatat oleh ${g.length} guru, yakni ${dan(g.map(esc))}.`:` Sejauh ini hal tersebut baru dicatat oleh ${esc(g[0])}.`):'')}),
+      X.guru.length>1?`Secara keseluruhan, ${setuju.length===gs.length?'semua guru':`${setuju.length} dari ${gs.length} guru`} mencatat bahwa sebagian besar kegiatan ${N} sudah sesuai dengan usianya.`:'')}
   const bl=uniq(R.rows.map(r=>r.d.slice(0,7)));
   if(bl.length>1){
     const capai=[];X.k.forEach(o=>{if(!o.n||o.max<Math.max(1,R.age-1))return;const f=o.q.find(X.okR);if(f&&o.q.indexOf(f)>=3)capai.push({nm:o.nm,f})});
-    const V=[(b,n,h,k,c)=>`Pada bulan ${b}, guru mencatat ${n} pengamatan dalam ${h} hari, terbanyak pada bidang ${k} (${c}).`,(b,n,h,k,c)=>`Bulan ${b} memuat ${n} catatan dari ${h} hari pengamatan. Bidang yang paling sering muncul ialah ${k} (${c}).`,(b,n,h,k,c)=>`Memasuki bulan ${b}, terkumpul ${n} catatan dalam ${h} hari, dan ${k} menjadi bidang yang paling banyak diamati (${c}).`];
+    const V=[(b,x)=>`Pada bulan ${b}, ${N} ${x}`,(b,x)=>`Adapun pada bulan ${b}, ia ${x}`,(b,x)=>`Memasuki bulan ${b}, ia ${x}`];
     H('Cerita dari bulan ke bulan',...bl.slice(-6).map((m,i)=>{const q=R.rows.filter(r=>r.d.startsWith(m)),k=count(q,r=>r.k)[0],e=count(q,r=>r.k+'|'+r.t+'|'+r.a)[0],[ek,et,ea]=e[0].split('|').map(Number),er=q.filter(r=>r.k===ek&&r.t===et&&r.a===ea);
-      return V[i%3](`<b>${MB[+m.slice(5)-1]}</b>`,q.length,uniq(q.map(r=>r.d)).length,INTS[k[0]],k[1])+(e[1]>1?` Kegiatan yang paling kerap terlihat ialah “${esc(kc(X.keg(er[0])))}”, yaitu ${e[1]} kali.`:` Salah satu kegiatan yang tercatat ialah “${esc(kc(X.keg(er[0])))}” pada ${tg(er[0].d)}.`)
-        +capai.filter(c=>c.f.d.startsWith(m)).map(c=>` Pada ${tg(c.f.d)}, untuk pertama kalinya dalam rentang ini, ${esc(c.f.g)} mencatat kegiatan sesuai usia pada bidang <b>${c.nm}</b>, yakni “${esc(kc(X.keg(c.f)))}”.`).join('')}))}
+      return V[i%3](`<b>${MB[+m.slice(5)-1]}</b>`,e[1]>1?`paling sering terlihat ${aksi(X.keg(er[0]))} (${e[1]} kali).`:`antara lain terlihat ${aksi(X.keg(er[0]))}.`)+` Kegiatannya paling banyak berkaitan dengan ${INFO[+k[0]].f}.`
+        +capai.filter(c=>c.f.d.startsWith(m)).map(c=>` Pada ${tg(c.f.d)}, untuk pertama kalinya dalam rentang ini, ia tercatat melakukan kegiatan sesuai usianya pada bidang <b>${c.nm}</b>, yakni ${aksi(X.keg(c.f))}.`).join('')}))}
   const nk=X.k.filter(o=>o.arah==='naik').sort((a,b)=>b.dt-a.dt),tr=X.k.filter(o=>o.arah==='turun').sort((a,b)=>a.dt-b.dt),aj=X.k.filter(o=>o.arah==='ajek');
   if(nk.length||tr.length||aj.length)H('Perjalanan selama rentang ini',
     `Untuk melihat perubahan, catatan dibagi menjadi dua paruh waktu, lalu dibandingkan.`+(nk.length?` Kemajuan tampak pada ${dan(nk.map(o=>`<b>${o.nm}</b> (kegiatan yang sesuai usia naik dari ${o.s1}% menjadi ${o.s2}%)`))}.`:' Belum ada bidang yang menunjukkan kenaikan besar.')+(aj.length?` Bidang ${dan(aj.map(o=>o.nm))} relatif tetap.`:''),
@@ -617,8 +630,13 @@ function ceritaHTML(R,X){
     tm.length?`Pada ${nm(tm)}, kegiatan yang sesuai usia sudah mulai terlihat, tetapi belum ajek${tm.length===1?`, yakni ${tm[0].ok} dari ${tm[0].n} catatan`:`: ${dan(tm.map(o=>`${o.nm} ${o.ok} dari ${o.n} catatan`))}`}.${tm.some(o=>o.arah==='naik')?` Meskipun demikian, arahnya membaik sebagaimana disebutkan di atas.`:''}`:'',
     no.length?`Bidang ${nm(no)} belum memiliki catatan pada rentang ini. Hal itu berarti belum diamati, bukan berarti ${N} belum mampu.`:'',
     fw.length?`Bidang ${nm(fw)} baru memiliki satu atau dua catatan, sehingga belum dapat disimpulkan.`:'');
-  H('Keseharian di sentra',
-    `${N} paling banyak diamati di <b>${esc(s0.s)}</b>, yaitu ${s0.n} catatan pada ${s0.hari} hari.${X.sentra.length>1?` Selebihnya tercatat di ${dan(X.sentra.slice(1).map(x=>`${esc(x.s)} (${x.n})`))}.`:''}${X.nosentra.length?` Belum ada catatan dari ${dan(X.nosentra)}.`:''}`);
+  const rutin=X.top.filter(x=>x.bln>=3).slice(0,4),mx=X.top[0].c,li=X.top.slice(0,6);
+  const dm=[['berpikir dan berbahasa',[0,1,2,3]],['bergaul dan mengelola diri',[4,5]],['bergerak dan bermusik',[6,7]]].map(([t,ks])=>{const x=X.top.find(y=>ks.includes(y.k));return x&&`dalam ${t}, ia ${x.c>1?'paling sering':'antara lain'} ${aksi(x.keg)}`}).filter(Boolean);
+  H(`Kegiatan yang paling sering dilakukan ${N}`,
+    mx>1?`Dalam kesehariannya di sentra, kegiatan yang paling sering tampak pada ${N} ialah ${dans(li.filter(x=>x.c>1).slice(0,3).map(x=>`${aksi(x.keg)} (${x.c} kali)`))}.`:`Kegiatan ${N} pada rentang ini beragam dan belum ada yang berulang.`,
+    dm.length>1?`Bila dilihat menurut ranahnya, ${dm.length>1?dm.slice(0,-1).join('; ')+'; dan '+dm[dm.length-1]:dm[0]}.`:'',
+    rutin.length?`Beberapa kegiatan terus muncul dari bulan ke bulan, yaitu ${dans(rutin.map(x=>`${aksi(x.keg)} (dalam ${x.bln} bulan)`))}.`:'');
+  if(mx>1)p.push(`<div class="tops">${li.filter(x=>x.c>1).map(x=>`<div><span>${esc(x.keg)}<small>${INTS[x.k]}</small></span><i><b style="width:${x.c/mx*100}%;background:${dcol(x.k)}"></b></i><em>${x.c} kali</em></div>`).join('')}</div>`);
   return p.join('')}
 
 function kartuHTML(R,X,o){
@@ -643,7 +661,7 @@ const BACA=R=>`<div class="card baca"><h3>Cara membaca laporan ini</h3>
   <div class="bc"><div><span class="dot" style="background:var(--ok)"></span><p><b>Hijau.</b> Guru sudah mencatat kegiatan yang sesuai dengan usia anak. Untuk usia ${R.age} tahun, patokannya kegiatan tahap usia ${Math.max(1,R.age-1)} tahun ke atas.</p></div>
   <div><span class="dot" style="background:var(--bad)"></span><p><b>Merah.</b> Kegiatan yang tercatat masih dari tahap usia yang lebih muda. Artinya perlu pendampingan, bukan kegagalan anak.</p></div>
   <div><span class="dot" style="background:var(--none)"></span><p><b>Abu-abu.</b> Belum ada catatan. Artinya belum diamati, bukan belum mampu.</p></div></div>
-  <p class="src">Seluruh angka, tanggal, dan kegiatan di bagian cerita dihitung langsung dari catatan guru kelas. Laporan ini tidak ditulis oleh kecerdasan buatan dan bukan diagnosis. Saran kegiatan diambil dari daftar kegiatan sekolah, sedangkan saran di rumah bersifat umum.</p></div>`;
+  <p class="src">Seluruh angka, tanggal, dan kegiatan di bagian cerita dihitung langsung dari catatan para guru. Laporan ini tidak ditulis oleh kecerdasan buatan dan bukan diagnosis. Saran kegiatan diambil dari daftar kegiatan sekolah, sedangkan saran di rumah bersifat umum.</p></div>`;
 
 function rencanaHTML(R,X){
   const N=esc(R.ch.n),P=X.prio;if(!P.length)return'';
